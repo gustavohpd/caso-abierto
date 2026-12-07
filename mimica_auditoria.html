@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mímica de Auditoría</title>
+<style>
+:root{--bg:#f3f4f6;--fg:#111827;--card:#fff;--mut:#6b7280;--bd:#dfe3e8;--ok:#15803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--fg:#eef0f4;--card:#181c24;--mut:#98a2b3;--bd:#2a3140;--ok:#4ade80;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}html{font-size:clamp(16px,1.3vw,26px)}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:1.2rem 1.6rem;max-width:none;margin:0;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:1.7rem;margin:0;letter-spacing:.3px}h2{font-size:.8rem;margin:14px 0 6px;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.1rem;margin-bottom:1rem;container-type:inline-size}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}.grid>.card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.row{display:flex;gap:.6rem;margin-top:.6rem}.row>*{flex:1}
+label{font-size:.95rem;color:var(--mut);display:block;margin:8px 0 3px}
+input,textarea,select{width:100%;font-size:1.05rem;padding:.7rem;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
+button{font:inherit;font-weight:600;border:1px solid var(--bd);border-radius:12px;padding:.85rem .6rem;font-size:1.05rem;background:var(--card);color:var(--fg);cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:var(--fg);color:var(--bg);width:100%;padding:14px;border:0;margin-top:6px}
+button.go{background:#2563eb;color:#fff;border:0}button.ok2{background:var(--ok);color:#fff;border:0}
+.step{display:flex;align-items:center;gap:12px}.step b{font-size:1.4rem;min-width:28px;text-align:center}.step button{width:44px}
+.seg{display:flex;gap:6px}.seg button{flex:1}.seg button.on{background:var(--fg);color:var(--bg)}
+.tag{display:inline-block;padding:.35rem .9rem;border-radius:99px;background:var(--bd);font-size:1rem;margin:0 6px 4px 0}
+.big{font-size:2rem;font-weight:800;margin:8px 0}.mut{color:var(--mut);font-size:1.1rem}
+.word{font-size:1.3rem;font-weight:700;margin-top:8px}
+.board{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.chip{flex:1;min-width:9rem;border-radius:14px;padding:.8rem 1rem;color:#fff;font-size:1.3rem;font-weight:700}
+.chip b{font-size:2.8rem;display:block;line-height:1.1}.chip div{display:flex;gap:6px;margin-top:6px}
+.chip button{flex:1;padding:4px;background:rgba(255,255,255,.22);color:#fff;border:0}
+.ch{color:#fff;font-weight:800;font-size:1.6rem;padding:.6rem .9rem;border-radius:9px;margin-bottom:6px}
+.timer{font-size:clamp(3rem,27cqw,16rem);font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.timer.low{color:#dc2626}.timer.off{opacity:.45}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.wb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:.8rem 0;padding:.6rem .8rem;border:1px dashed var(--bd);border-radius:12px;min-height:3.4rem;font-size:1.3rem}
+.wb button{padding:.4rem .9rem}.done{color:var(--ok);font-weight:800;font-size:1.3rem;text-align:center;padding:.8rem}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;gap:8px}.bar>*{flex:1}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}.ov .card{text-align:center;max-width:22rem;margin:0}#qr{display:inline-block;background:#fff;padding:12px;border-radius:10px;margin:10px 0}
+</style></head><body>
+<header><h1>Mímica de Auditoría</h1></header>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const T={
+"Riesgos":["Riesgo (probabilidad × impacto)","Enfoque basado en riesgos","Riesgo crítico","Riesgo aceptado","Tratamiento del riesgo","Matriz de riesgos","Riesgo que se agrava"],
+"Continuidad y respaldo":["Servidor caído","Prueba de restauración","Copia fuera del servidor","Respaldo manual","Recuperación de desastres","Pérdida de datos","Punto único de falla"],
+"Accesos y cuentas":["Exceso de privilegios","Credenciales huérfanas","Persona desvinculada","Cuenta compartida","Restablecer contraseña","Cuenta administrativa","Inventario de cuentas"],
+"Cambios y migración":["Migración","Sitio anterior archivado","Control de versiones","Redirección","Puesta en producción","Dependencia de una sola persona","Documentación técnica"],
+"Proceso de auditoría":["Plan de acción","Hallazgo","Evidencia","Independencia del auditor","Limitación al alcance","Seguimiento","Informe final"],
+"Leyes y normas":["Consentimiento","Protección de datos personales","Certificado SSL","Cumplimiento","Criterio de auditoría","Gobierno de TI","Seguridad de la aplicación web"]};
+const COL=['#2563eb','#ea580c','#16a34a','#9333ea','#db2777','#0891b2','#ca8a04','#475569'];
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const rnd=a=>a[Math.random()*a.length|0],TH=Object.keys(T);
+const enc=w=>[...new TextEncoder().encode(w)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const dec=h=>new TextDecoder().decode(Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16))));
+let S0={n:2,secs:90,rounds:3,base:'https://claude.ai/artifact/8R1BeQ2q6nBRUjaY6DiJ9j',t:[{n:'Equipo 1',s:90},{n:'Equipo 2',s:90}]},S,tick;
+function readSetup(){const q=document.querySelectorAll('.tn');if(!q.length)return;const m=document.querySelectorAll('.ts');S0.t=[...q].map((e,i)=>({n:e.value,s:+m[i].value||90}));S0.rounds=+$('#rds').value||3;S0.base=$('#base').value.trim()}
+function setup(){clearInterval(tick);while(S0.t.length<S0.n)S0.t.push({n:'Equipo '+(S0.t.length+1),s:S0.t[0].s});
+app.innerHTML=`<section class="card"><div class="grid3"><div><label>Cantidad de equipos</label><div class="step"><button data-a="nm">−</button><b>${S0.n}</b><button data-a="np">+</button></div></div><div><label>Rondas</label><input id="rds" type="number" min="1" value="${S0.rounds}"></div></div><label>Enlace de esta página (para los códigos QR)</label><input id="base" value="${esc(S0.base)}"></section>
+<div class="grid">${S0.t.slice(0,S0.n).map((t,i)=>`<section class="card" style="border-top:5px solid ${COL[i]}"><label>Nombre del equipo</label><input class="tn" value="${esc(t.n)}"><label>Segundos para este equipo</label><input class="ts" type="number" min="10" value="${t.s}"></section>`).join('')}</div>
+<button class="pri" data-a="start">Continuar</button>`}
+const pts=()=>S.r>S.R?1:S.r;
+function rTh(i){const c=S.cfg[i];S.res[i].th=c.th=='r'?rnd(TH):c.th}
+function rMd(i){const c=S.cfg[i];S.res[i].md=c.md=='r'?rnd(['Mímica','Dibujo']):c.md}
+function rW(i){const c=S.cfg[i],th=S.res[i].th;if(c.w!='r'&&T[th].includes(c.w)){S.res[i].w=c.w;return}
+const tk=S.res.map((x,k)=>k!=i?x.w:'');let p=T[th].filter(x=>!S.used.has(x)&&!tk.includes(x));if(!p.length)p=T[th];S.res[i].w=rnd(p)}
+function rAll(i){rTh(i);rMd(i);rW(i)}
+function newRound(){S.cfg=S.teams.map(()=>({th:'r',md:'r',w:'r'}));S.res=S.teams.map(()=>({}));S.teams.forEach((t,i)=>rAll(i));prep()}
+function board(adj){return `<div class="board">${S.teams.map((t,i)=>`<div class="chip" style="background:${COL[i]}">${esc(t.n)}<b>${t.sc}</b>${adj?`<div><button data-a="sc" data-i="${i}" data-v="-1">−1</button><button data-a="sc" data-i="${i}" data-v="1">+1</button></div>`:''}</div>`).join('')}</div>`}
+const opt=(v,l,sel)=>`<option value="${esc(v)}" ${sel?'selected':''}>${esc(l)}</option>`;
+function prep(){clearInterval(tick);
+app.innerHTML=board(0)+`<section class="card"><span class="tag">${S.r>S.R?'Ronda extra':'Ronda '+S.r+' de '+S.R}</span><span class="tag">Vale ${pts()} pt</span>
+<label>Aplicar el mismo tema a todos los equipos</label><select id="allth">${opt('','Elegir…',1)}${opt('same','Aleatorio, el mismo para todos')}${opt('r','Aleatorio distinto por equipo')}${TH.map(k=>opt(k,k)).join('')}</select>
+<div class="row"><button data-a="rall">Sortear todo de nuevo</button><button data-a="hide">${S.hide?'Mostrar palabras':'Ocultar palabras'}</button></div></section>
+<div class="grid">${S.teams.map((t,i)=>{const c=S.cfg[i],r=S.res[i];return `<div class="card" style="border-top:5px solid ${COL[i]}"><b>${esc(t.n)}</b> <span class="mut">· ${t.s} s</span>
+<label>Tema</label><select data-f="th" data-i="${i}">${opt('r','Aleatorio',c.th=='r')}${TH.map(k=>opt(k,k,c.th==k)).join('')}</select>
+<label>Modalidad</label><select data-f="md" data-i="${i}">${opt('r','Aleatoria',c.md=='r')}${opt('Mímica','Mímica',c.md=='Mímica')}${opt('Dibujo','Dibujo',c.md=='Dibujo')}</select>
+<label>Palabra</label><select data-f="w" data-i="${i}">${opt('r','Aleatoria',c.w=='r')}${T[r.th].map(w=>opt(w,w,c.w==w)).join('')}</select>
+<div class="word">${esc(r.th)} · ${r.md}</div><div class="mut">${S.hide?'Palabra oculta':esc(r.w)}</div>
+<button style="width:100%;margin-top:8px" data-a="re" data-i="${i}">Sortear este equipo</button></div>`}).join('')}</div>
+<button class="pri" data-a="go">Ir a la ronda</button>`}
+function card(i){const p=S.p[i],t=S.teams[i],r=S.res[i],ad=v=>`<button data-a="ad" data-i="${i}" data-v="${v}">${v>0?'+':'−'}${Math.abs(v)}</button>`;
+return `<div class="ch" style="background:${COL[i]}">${esc(t.n)}</div><div class="mut">${esc(r.th)} · ${r.md}</div>
+<div class="timer ${p.t<=15?'low':''} ${p.run?'':'off'}" id="t${i}">${fmt(p.t)}</div>
+<div class="row4">${ad(-10)}${ad(-5)}${ad(5)}${ad(10)}</div>
+<div class="wb"><span>${p.show?'<b>'+esc(r.w)+'</b>':'<span class="mut">Palabra oculta</span>'}</span><span><button data-a="sw" data-i="${i}">${p.show?'Ocultar':'Ver'}</button> <button data-a="qr" data-i="${i}">QR</button></span></div>
+${p.done?`<div class="done">Acertó · puesto ${p.pos} · +${p.got} pt</div>`:`<div class="row"><button class="go" data-a="rn" data-i="${i}">${p.run?'Pausar':'Iniciar'}</button><button data-a="ps" data-i="${i}">Pasar (−0,5)</button><button class="ok2" data-a="ac" data-i="${i}">Acertó</button></div>`}`}
+function view(){app.innerHTML=board(1)+`<div class="grid">${S.teams.map((t,i)=>`<div class="card" id="c${i}">${card(i)}</div>`).join('')}</div><div class="bar"><button class="go" data-a="all">Iniciar todos</button><button data-a="stop">Pausar todos</button><button data-a="endr">Terminar ronda</button></div>`}
+function refresh(i){$('#c'+i).innerHTML=card(i)}
+function play(){S.res.forEach(x=>S.used.add(x.w));S.p=S.teams.map(t=>({t:t.s,run:false,done:false,show:false}));S.ord=0;view();clearInterval(tick);
+tick=setInterval(()=>{S.p.forEach((p,i)=>{if(p.run&&!p.done){p.t--;if(p.t<=0){p.t=0;p.run=false;refresh(i)}else{const e=$('#t'+i);if(e){e.textContent=fmt(p.t);e.className='timer'+(p.t<=15?' low':'')}}}})},1000)}
+function qr(i){const r=S.res[i],url=S.base.split('#')[0]+'#p-'+(i+1)+'-'+(r.md=='Mímica'?0:1)+'-'+TH.indexOf(r.th)+'-'+enc(r.w);
+const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="card"><b>${esc(S.teams[i].n)}</b><div class="mut">El actor escanea este código para ver su palabra</div><div id="qr"></div><button class="pri" id="cl">Cerrar</button></div>`;document.body.appendChild(o);
+try{new QRCode($('#qr'),{text:url,width:230,height:230,correctLevel:QRCode.CorrectLevel.L})}catch(e){$('#qr').textContent='No se pudo generar el QR'}
+$('#cl').onclick=()=>o.remove()}
+function end(){clearInterval(tick);const r=S.teams.map((t,i)=>({n:t.n,sc:t.sc,i})).sort((a,b)=>b.sc-a.sc),tie=r.length>1&&r[0].sc==r[1].sc;
+app.innerHTML=`<section class="card"><h2>Resultado final</h2><div class="big">${tie?'Empate en el primer lugar':'Ganó '+esc(r[0].n)}</div>${r.map((x,k)=>`<div class="ch" style="background:${COL[x.i]};display:flex;justify-content:space-between"><span>${k+1}. ${esc(x.n)}</span><span>${x.sc} pt</span></div>`).join('')}</section>
+${tie?'<button class="pri" data-a="extra">Ronda extra de desempate</button>':''}<button class="pri" data-a="reset">Nueva partida</button>`}
+app.onchange=e=>{const t=e.target,i=+t.dataset.i,f=t.dataset.f,v=t.value;
+if(t.id=='allth'){if(!v)return;const th=v=='same'?rnd(TH):v;S.teams.forEach((x,k)=>{S.cfg[k].th=v=='r'?'r':th;S.cfg[k].w='r';rTh(k);rW(k)});prep();return}
+if(!f)return;const c=S.cfg[i];if(f=='th'){c.th=v;c.w='r';rTh(i);rW(i)}else if(f=='md'){c.md=v;rMd(i)}else{c.w=v;rW(i)}prep()}
+app.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,v=b.dataset.v;
+if(a=='nm'){readSetup();S0.n=Math.max(2,S0.n-1);setup()}
+else if(a=='np'){readSetup();S0.n=Math.min(8,S0.n+1);setup()}
+else if(a=='start'){readSetup();S={teams:S0.t.slice(0,S0.n).map((t,k)=>({n:t.n||'Equipo '+(k+1),s:t.s,sc:0})),R:S0.rounds,r:1,base:S0.base,hide:true,used:new Set()};newRound()}
+else if(a=='rall'){S.cfg=S.teams.map(()=>({th:'r',md:'r',w:'r'}));S.teams.forEach((t,k)=>rAll(k));prep()}
+else if(a=='re'){rAll(i);prep()}
+else if(a=='hide'){S.hide=!S.hide;prep()}
+else if(a=='go')play()
+else if(a=='ad'){const p=S.p[i];p.t=Math.max(0,p.t+ +v);refresh(i)}
+else if(a=='sw'){S.p[i].show=!S.p[i].show;refresh(i)}
+else if(a=='qr')qr(i)
+else if(a=='rn'){const p=S.p[i];if(p.t>0)p.run=!p.run;refresh(i)}
+else if(a=='ps'){S.teams[i].sc-=.5;S.used.add(S.res[i].w);rW(i);S.used.add(S.res[i].w);S.p[i].show=true;view()}
+else if(a=='ac'){const p=S.p[i];p.done=true;p.run=false;p.pos=++S.ord;p.got=p.pos==1?pts():p.pos==2?pts()/2:0;S.teams[i].sc+=p.got;view()}
+else if(a=='sc'){S.teams[i].sc+= +v;S.p&&$('#c0')?view():prep()}
+else if(a=='all'){S.p.forEach(p=>{if(!p.done&&p.t>0)p.run=true});view()}
+else if(a=='stop'){S.p.forEach(p=>p.run=false);view()}
+else if(a=='endr'){clearInterval(tick);S.r++;if(S.extra){S.extra=0;end()}else if(S.r>S.R)end();else newRound()}
+else if(a=='extra'){S.extra=1;S.r=S.R+1;newRound()}
+else if(a=='reset')setup()}
+function player(){const h=location.hash.split('-');if(h[0]!='#p'||h.length<5)return false;let w='';try{w=dec(h[4])}catch(e){}
+document.querySelector('header h1').textContent='Tu palabra';
+app.innerHTML=`<section class="card" style="text-align:center"><div class="ch" style="background:${COL[(+h[1]-1)%8]}">Equipo ${+h[1]}</div><span class="tag">${+h[2]?'Dibujo':'Mímica'}</span><span class="tag">${esc(TH[+h[3]]||'')}</span>
+<p class="mut">Mantén presionado para ver tu palabra. Que nadie más la vea.</p><button class="pri" id="hd" style="height:130px;font-size:1.4rem;touch-action:none;user-select:none;-webkit-user-select:none">Mantén para ver</button></section>`;
+const b=$('#hd'),sh=e=>{e.preventDefault();b.textContent=w||'Código no válido'},hi=()=>b.textContent='Mantén para ver';
+b.onpointerdown=sh;['pointerup','pointerleave','pointercancel'].forEach(x=>b['on'+x]=hi);b.oncontextmenu=e=>e.preventDefault();return true}
+addEventListener('hashchange',()=>location.reload());
+if(!player())setup();
+</script></body></html>
